@@ -1,6 +1,7 @@
 
 @font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/SpaceGrotesk-500.ttf) format("truetype")}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/SpaceGrotesk-700.ttf) format("truetype")}
+@font-face{font-family:"Nunito";font-weight:900;font-display:swap;src:url(fonts/Nunito-900.ttf) format("truetype")}
 :root{color-scheme:dark;--bg:#08080A;--surface:#121215;--sunken:#1A1A1F;--border:#26262C;--hairline:#1E1E23;
   --fg:#F4F3F0;--dim:#A4A4AC;--faint:#828288;--accent:#FF6B00;--accent-text:#FF6B00;
   --accent-soft:rgba(255,107,0,.14);--green:#16A34A;--green-text:#3ECF8E;--blue:#2186E0;--blue-text:#5AA8F0;
@@ -34,7 +35,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-l
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
 .brand img{width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(255,107,0,.35))}
-.word{font-weight:700;letter-spacing:.16em;font-size:15px;white-space:nowrap}
+.word{white-space:nowrap}
 .menu{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .menu a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px}
 .menu a:hover{color:var(--fg);background:var(--sunken)}
@@ -98,7 +99,7 @@ dd{margin:0;overflow-wrap:anywhere}
 .foot{margin-top:40px;border-top:1px solid var(--hairline);padding:36px 0 48px;color:var(--faint);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
 .foot .brand img{width:28px;height:28px}
-.foot .word{font-size:13px;color:var(--fg)}
+.foot .word{font-size:18px;color:var(--fg)}
 .foot p{margin:10px 0 0}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 18px}
 .foot nav a{color:var(--dim);text-decoration:none;padding:7px 0}
@@ -123,7 +124,7 @@ dd{margin:0;overflow-wrap:anywhere}
 .follow em{font:700 13px ui-monospace,monospace;font-style:normal;color:var(--dim)}
 .todo{color:var(--accent-text)}
 /* ═══════════════════════════════════════════════════════════════════════════
-   FIN GAMES — product layer (home choreography + shared polish).
+   FoxCareer — product layer (home choreography + shared polish).
    Motion contract: only transform & opacity animate. Easing tokens below.
    Hover styles live behind (hover:hover) so touch screens never get "sticky" hovers;
    touch gets :active feedback instead.
@@ -137,7 +138,7 @@ dd{margin:0;overflow-wrap:anywhere}
   --radius:18px;
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-h1,h2,h3,.word,.pro-brand,.eyebrow,.btn,.mode-label,.desks,.figures,.ladder,.tape{font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,sans-serif}
+h1,h2,h3,.pro-brand,.eyebrow,.btn,.mode-label,.desks,.figures,.ladder,.tape{font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,sans-serif}
 .wrap{max-width:1200px;padding-inline:32px}
 
 /* ── Header ──────────────────────────────────────────────────────────────── */
@@ -145,7 +146,9 @@ h1,h2,h3,.word,.pro-brand,.eyebrow,.btn,.mode-label,.desks,.figures,.ladder,.tap
 .top.is-scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--hairline)}
 .top .wrap{min-height:76px;flex-wrap:nowrap}
 .brand img{filter:none;transition:transform var(--dur-2) var(--ease-spring)}
-.word{letter-spacing:.12em}
+/* Le logo texte de l'app : Nunito noir, serré, point orange. */
+.word{font-family:"Nunito",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900;font-size:21px;line-height:1;letter-spacing:-.025em}
+.word i{font-style:normal;color:#FF7A1A}
 .menu{gap:var(--s2)}
 .menu a{position:relative;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s3);color:var(--dim);text-decoration:none;transition:color var(--dur-1)}
 .menu a::after{content:"";position:absolute;left:var(--s3);right:var(--s3);bottom:10px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-2) var(--ease-out)}
@@ -242,7 +245,7 @@ h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;margin:0}
 @media (hover:hover){.tape:hover .tape-track{animation-play-state:paused}}
 
 /* ── Phones (iPhone hardware + real capture + loading/error states) ───────── */
-.screen{position:absolute;left:5.3%;top:6.4%;width:89.4%;height:87.2%;border-radius:9% / 4.2%;overflow:hidden;background:#0d0d10}
+.screen{position:absolute;left:4.41%;top:1.72%;width:91.18%;height:96.56%;border-radius:13.5% / 6.2%;overflow:hidden;background:#0d0d10}
 .screen img{position:static;display:block;width:100%;height:auto;transition:opacity .7s var(--ease-out),transform 1s var(--ease-out)}
 .js .screen:not(.is-loaded):not(.is-error) img{opacity:0;transform:scale(1.03)}
 .js .screen::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);transform:translate3d(-100%,0,0);animation:shimmer 1.4s var(--ease-io) infinite}
@@ -419,7 +422,7 @@ h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;margin:0}
 }
 @media (max-width:700px){
   .wrap{padding-inline:20px}
-  .word{font-size:13px}.brand{gap:6px}.brand img{width:30px;height:30px}.tools{gap:7px}.seg a{min-width:36px;padding:0 7px}
+  .word{font-size:18px}.brand{gap:6px}.brand img{width:30px;height:30px}.tools{gap:7px}.seg a{min-width:36px;padding:0 7px}
   .hero h1{font-size:clamp(40px,11vw,58px)}
   .hero-stage{height:clamp(420px,118vw,560px)}
   .hero-phone{width:clamp(190px,56vw,250px)}
@@ -454,8 +457,9 @@ h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;margin:0}
   .hero-phone,.motion .hero-phone{opacity:1;translate:none}
   .mk-cover{transform:scaleX(0)!important}
 }
-/* Complete titanium iPhone hardware; the real capture sits in `.screen` (see product.css). */
-.iphone-frame{display:block;position:relative;width:100%;aspect-ratio:340/758;filter:drop-shadow(0 18px 30px #00000040)}
+/* Titanium iPhone hardware. The capture fills the whole display: it carries its own status bar and
+   Dynamic Island, so the drawing has none (see `.screen` in product.css). */
+.iphone-frame{display:block;position:relative;width:100%;aspect-ratio:340/698;filter:drop-shadow(0 18px 30px #00000040)}
 .iphone-hardware{display:block;position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1}
 
 /* ═══ Holiday layer ═══ */
@@ -475,8 +479,6 @@ html.season .season-off{display:none!important}
 .top .garland{position:absolute;left:0;right:0;bottom:-14px}
 
 .brand{position:relative}
-html.season .brand .logo-std{display:none}
-.brand .logo-xmas{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(242,193,78,.35))}
 
 .xmas-pill{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:0 0 var(--s4);padding:8px 14px 8px 10px;border-radius:999px;text-decoration:none;
   color:#fff;font:700 13px/1 "Space Grotesk",sans-serif;letter-spacing:.02em;background:linear-gradient(135deg,var(--xred),var(--xred-deep));
@@ -525,8 +527,6 @@ html.season .brand .logo-std{display:none}
 @media (max-width:900px){.offer-card{grid-template-columns:1fr;padding:var(--s8) var(--s5) var(--s6)}.offer-ribbon{display:none}.offer-phone{width:min(240px,70%);transform:none}}
 
 .menu a.menu-xmas{color:var(--xgold-text);font-weight:700}
-.xmas-closing{display:inline-flex;width:auto!important;height:auto!important}
-.xmas-closing img{width:88px;height:88px;object-fit:contain}
 
 /* new in the app */
 .new-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
